@@ -1,0 +1,13 @@
+<MidiOptions>
+<HumanPerformance>false</HumanPerformance>
+<QuantValue>2</QuantValue>
+<VoiceCount>1</VoiceCount>
+<Triplets>true</Triplets>
+<Quintuplets>false</Quintuplets>
+<Septuplets>false</Septuplets>
+<Nonuplets>false</Nonuplets>
+<SplitStaff>false</SplitStaff>
+<ClefChanges>false</ClefChanges>
+<SimplifyDurations>true</SimplifyDurations>
+<RecognizePickupBar>false</RecognizePickupBar>
+</MidiOptions>

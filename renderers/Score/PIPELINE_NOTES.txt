@@ -1,0 +1,26 @@
+Score video pipeline — updated 2026-11-27
+
+Run:
+  venv/bin/python process_song_pipeline.py --genre "Country" -o /path/to/Output /path/to/song.m4a
+
+The pipeline separates stems with Demucs, transcribes pitched stems with Basic Pitch,
+and detects drum onsets. It quantizes imported notes to a sixteenth-note grid so
+MuseScore retains the supplied tempo and meter rather than replacing them with a
+new performance/beat estimate. Exported score playback is compared with the
+transcription MIDI for each melodic part before video rendering; at least 99% of
+note starts must agree within 80 ms. This check detects import/engraving drift,
+not transcription pitch errors or incorrect source separation.
+
+Low-energy vocal-stem bleed is rejected before transcription (vocal RMS and
+relative power are recorded in lyrics/vocal-evidence.json). This prevents
+Whisper from inventing words over instrumental passages.
+
+Vocal words are transcribed locally with whisper.cpp small.en, cached in the
+song work folder as lyrics/words.json, and placed on the vocal staff by timestamp.
+Edit those cached words/times to correct a transcript before rerendering. Vocal
+scores use two measures per page for lyric readability; instrumental scores use
+four. Unseparated instruments share an Additional Melody staff.
+
+Each output work folder retains MusicXML, MIDI, stems, lyrics, parts.json,
+score-playback.mid, and timing-check.json. Original input audio is untouched.
+The previous main script is saved in pipeline_backups/20261127-202359.
