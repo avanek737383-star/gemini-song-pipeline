@@ -507,7 +507,7 @@ def render_shorts(timeline_json, out_mp4):
         draw_text_centered(ctx, "CH 1 (RIGHT)  •  EVELYN (AI)", W / 2, 1306, FONT_MONO, 23, LIME, bold=True)
         draw_waveform(ctx, 108, 1336, W - 216, 196, e1, LIME, t, seed=3.1, bars=24)
 
-        draw_text_centered(ctx, "+1-805-758-9348  •  SHUT DOWN LATER THAT DAY", W / 2, 1646, FONT_MONO, 22, MUTED, bold=True)
+        draw_text_centered(ctx, "+1-805-555-0108  •  SHUT DOWN LATER THAT DAY", W / 2, 1646, FONT_MONO, 22, MUTED, bold=True)
 
         ctx.set_source_rgba(1, 1, 1, 0.08)
         ctx.rectangle(64, 1694, W - 128, 10)

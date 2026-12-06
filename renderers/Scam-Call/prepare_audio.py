@@ -11,8 +11,8 @@ WHISPER = "/opt/homebrew/bin/whisper-cli"
 WHISPER_MODEL = "/Users/avanek/.cache/whisper/ggml-base.en.bin"
 
 SOURCES = {
-    "call1": f"{PROJ}/8057589348_call1_11-42AM_Dorothy.wav",
-    "call2": f"{PROJ}/8057589348_call2_11-44AM_Evelyn.wav",
+    "call1": f"{PROJ}/8055550108_call1_11-42AM_Dorothy.wav",
+    "call2": f"{PROJ}/8055550108_call2_11-44AM_Evelyn.wav",
     "walter": f"{PROJ}/source_audio/blooper_walter_scam.wav",
     "harold": f"{PROJ}/source_audio/blooper_harold_1100.wav",
 }
@@ -390,7 +390,7 @@ def build_video1():
     t = 0.0
     timeline.append({"type": "card", "kind": "title", "start": t, "end": t + 3.2,
                      "title": "I KEPT FAKE APPLE SUPPORT TALKING FOR 3 MINUTES",
-                     "subtitle": "Target: +1-805-758-9348  •  Before Their Number Shut Down"})
+                     "subtitle": "Target: +1-805-555-0108  •  Before Their Number Shut Down"})
     t += 3.2
 
     c1_blocks = make_condensed_blocks("call1", max_silence=1.05, min_block_dur=0.55)
@@ -400,7 +400,7 @@ def build_video1():
             "type": "audio", "source": "call1", "src_wav": SOURCES["call1"],
             "src_start": a, "src_end": b, "start": t, "end": t + dur,
             "persona": "Dorothy • Flo (UK)", "round": "ROUND 1 • WARM-UP (63s CALL)",
-            "phone": "+1-805-758-9348", "real_clock_start": a
+            "phone": "+1-805-555-0108", "real_clock_start": a
         })
         subs.extend(build_call_subtitles("call1", a, b, t, "Dorothy (AI)", f"v1_c1_{b_idx}", CALL1_HINTS))
         t += dur + 0.35
@@ -418,7 +418,7 @@ def build_video1():
             "type": "audio", "source": "call2", "src_wav": SOURCES["call2"],
             "src_start": a, "src_end": b, "start": t, "end": t + dur,
             "persona": "Evelyn • Sandy (US)", "round": "ROUND 2 • HOME RUN (185s CALL)",
-            "phone": "+1-805-758-9348", "real_clock_start": a
+            "phone": "+1-805-555-0108", "real_clock_start": a
         })
         subs.extend(build_call_subtitles("call2", a, b, t, "Evelyn (AI)", f"v1_c2_{b_idx}", CALL2_HINTS))
         t += dur + 0.32
@@ -427,7 +427,7 @@ def build_video1():
     timeline.append({
         "type": "card", "kind": "outro_inactive", "sfx": "tada", "start": t, "end": t + 5.2,
         "title": "NUMBER SHUT DOWN LATER THAT DAY",
-        "subtitle": "+1-805-758-9348 • Apple Pay Refund • MOVED TO INACTIVE BIN",
+        "subtitle": "+1-805-555-0108 • Apple Pay Refund • MOVED TO INACTIVE BIN",
         "screenshot": SHOT_0,
         "crop": [625, 492, 1176, 932]
     })
@@ -531,7 +531,7 @@ def build_video3():
             "type": "audio", "source": "call2", "src_wav": SOURCES["call2"],
             "src_start": a, "src_end": b, "start": t, "end": t + dur,
             "persona": "Evelyn (AI)", "round": badge,
-            "phone": "+1-805-758-9348", "real_clock_start": a
+            "phone": "+1-805-555-0108", "real_clock_start": a
         })
         subs.extend(build_call_subtitles("call2", a, b, t, "Evelyn (AI)", f"v3_sh_{b_idx}", CALL2_HINTS))
         t += dur + 0.22
